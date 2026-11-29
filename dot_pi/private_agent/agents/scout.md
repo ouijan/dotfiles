@@ -3,7 +3,7 @@ name: scout
 aliases: explore
 description: Fast local repo/file discovery — answers "where is X, which file has Y, how does Z work here" and returns compressed context for handoff. Cheap; fire several in parallel.
 tools: read, grep, find, ls, bash, write
-model: openai-codex/gpt-6-luna
+model: openai/gpt-6-luna
 fallbackModels: anthropic/claude-sonnet-4-6
 thinking: low
 systemPromptMode: replace
