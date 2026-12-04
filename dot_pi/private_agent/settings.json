@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.6.0",
   "defaultProvider": "anthropic",
   "defaultModel": "claude-opus-5-5",
   "defaultThinkingLevel": "high",
@@ -11,7 +11,6 @@
     "showTerminalProgress": true
   },
   "packages": [
-    "npm:pi-claude-auth",
     "npm:pi-subagents",
     "npm:@juicesharp/rpiv-ask-user-question"
   ],
@@ -105,7 +104,7 @@
   },
   "deviceId": "cbe8b8cb-2f32-42b3-8b76-1377c7a63a15",
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.0"
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.2"
   },
   "extensions": [
     "/Users/tobyharris/.hindsight/coding-agents/dist/pi.js"

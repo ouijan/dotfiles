@@ -1,5 +1,9 @@
 {
   "providers": {
+    "anthropic": {
+      "baseUrl": "https://cliproxy.tharris.cc",
+      "apiKey": "!cat ~/.config/cliproxy/api-key"
+    },
     "openai": {
       "baseUrl": "https://cliproxy.tharris.cc/v1",
       "apiKey": "!cat ~/.config/cliproxy/api-key"
