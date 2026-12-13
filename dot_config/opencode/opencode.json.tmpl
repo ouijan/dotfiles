@@ -67,34 +67,30 @@
     },
   },
   "provider": {
-    "9router": {
+    "ollama": {
       "npm": "@ai-sdk/openai-compatible",
-      "name": "9router",
+      "name": "Ollama (tristram)",
       "options": {
-        "baseURL": "https://9router.tharris.cc/v1",
-        "apiKey": "{{ get . "router_api_key" | default "" }}"
+        "baseURL": "https://ollama.tharris.cc/v1"
       },
       "models": {
-        "tristam/hydrogen:latest": {
-          "name": "Hydrogen",
-          "modalities": {
-            "input": ["text"],
-            "output": ["text"]
-          }
+        "hydrogen:latest": {
+          "name": "Ollama - Hydrogen",
+          "reasoning": true,
+          "limit": { "context": 131072, "output": 32768 },
+          "modalities": { "input": ["text"], "output": ["text"] }
         },
-        "tristram/gpt-oss:latest": {
-          "name": "tristram/gpt-oss:latest",
-          "modalities": {
-            "input": ["text"],
-            "output": ["text"]
-          }
+        "gemma4:latest": {
+          "name": "Ollama - Gemma 4 8B",
+          "reasoning": true,
+          "limit": { "context": 131072, "output": 32768 },
+          "modalities": { "input": ["text", "image"], "output": ["text"] }
         },
-        "tristram/gemma4:latest": {
-          "name": "tristram/gemma4:latest",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          }
+        "gpt-oss:latest": {
+          "name": "Ollama - GPT-OSS 20.9B",
+          "reasoning": true,
+          "limit": { "context": 131072, "output": 32768 },
+          "modalities": { "input": ["text"], "output": ["text"] }
         }
       }
     },
