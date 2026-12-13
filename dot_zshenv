@@ -1,8 +1,10 @@
 # zsh reads this for every shell, including non-interactive `ssh host cmd`.
 # .zshrc is only read by interactive shells, so anything a remote one-off
-# command needs on PATH (e.g. `ssh tristram rex version`) belongs here.
-# .zshrc prepends ~/.local/bin again to keep its ordering ahead of nvm.
+# command needs on PATH (e.g. `ssh tristram rex version`, or T3 Code's SSH
+# environments launching claude/codex/opencode/pi) belongs here.
+# .zshrc prepends these again to keep its ordering ahead of nvm.
 export PATH="$HOME/.local/bin:$PATH"
+[[ -d "$HOME/.bun/bin" ]] && export PATH="$HOME/.bun/bin:$PATH"
 
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
