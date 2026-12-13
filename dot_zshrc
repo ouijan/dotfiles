@@ -261,4 +261,4 @@ alias k="kubectl"
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
 # mise: per-project tool versions (https://mise.jdx.dev)
-eval "$(mise activate zsh)"
+if command -v mise >/dev/null 2>&1; then eval "$(mise activate zsh)"; fi
