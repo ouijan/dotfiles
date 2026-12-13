@@ -2,17 +2,13 @@ return {
 	{
 		"nvim-lualine/lualine.nvim",
 		dependencies = {
-			"tokyonight",
+			"echasnovski/mini.base16",
 			"nvim-tree/nvim-web-devicons",
 		},
 		opts = {
 			options = {
-				theme = "tokyonight",
-				-- component_separators = { left = " ", right = " " },
-				-- component_separators = { left = "|", right = "|" },
-				-- component_separators = { left = "", right = "" },
-				-- section_separators = { left = " ", right = " " },
-				-- section_separators = { left = "", right = "" },
+				-- Derives its colours from the active highlight groups (see theme.lua).
+				theme = "auto",
 			},
 		},
 	},
