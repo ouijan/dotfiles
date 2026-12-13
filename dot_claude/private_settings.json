@@ -16,8 +16,10 @@
     "pr": ""
   },
   "env": {
-    "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT": "0"
+    "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT": "0",
+    "ANTHROPIC_BASE_URL": "https://cliproxy.tharris.cc"
   },
+  "apiKeyHelper": "cat ~/.config/cliproxy/api-key",
   "includeCoAuthoredBy": false,
   "hooks": {
     "SessionStart": [

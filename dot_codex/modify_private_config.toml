@@ -1,0 +1,58 @@
+#!/bin/sh
+# chezmoi pipes the current ~/.codex/config.toml in on stdin and writes back
+# whatever this prints. Codex records project trust and hook hashes in this
+# file at runtime, so chezmoi only owns the two marked blocks and passes
+# every other line through untouched.
+#
+# The blocks are split because TOML root keys must come before any table:
+# model_provider goes at the very top, the provider tables at the very end.
+# Don't add `model` here; Codex writes that root key itself when you switch
+# models, and a duplicate key makes the whole file invalid.
+
+strip_managed_blocks() {
+  awk '
+    /^# >>> chezmoi cliproxy/ { skipping = 1; next }
+    /^# <<< chezmoi cliproxy/ { skipping = 0; next }
+    !skipping
+  '
+}
+
+trim_blank_edges() {
+  awk '
+    NF { started = 1 }
+    !started { next }
+    { lines[++count] = $0 }
+    END {
+      while (count > 0 && lines[count] ~ /^[[:space:]]*$/) count--
+      for (i = 1; i <= count; i++) print lines[i]
+    }
+  '
+}
+
+user_config=$(strip_managed_blocks | trim_blank_edges)
+
+cat <<'EOF'
+# >>> chezmoi cliproxy (root keys) >>>
+model_provider = "cliproxy"
+# <<< chezmoi cliproxy <<<
+EOF
+
+if [ -n "$user_config" ]; then
+  printf '\n%s\n' "$user_config"
+fi
+
+cat <<'EOF'
+
+# >>> chezmoi cliproxy (provider) >>>
+[model_providers.cliproxy]
+name = "CLIProxyAPI (homelab)"
+base_url = "https://cliproxy.tharris.cc/v1"
+wire_api = "responses"
+
+[model_providers.cliproxy.auth]
+command = "sh"
+args = ["-c", "cat \"$HOME/.config/cliproxy/api-key\""]
+timeout_ms = 5000
+refresh_interval_ms = 0
+# <<< chezmoi cliproxy <<<
+EOF
