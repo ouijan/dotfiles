@@ -17,6 +17,8 @@ docs
 # installed by `npx @vectorize-io/hindsight-coding-agents install pi`
 .pi/agent/skills/hindsight-coding-agent
 .pi/agent/skills/hindsight-coding-agent/**
+.pi/agent/skills/hindsight-coding-agent-setup
+.pi/agent/skills/hindsight-coding-agent-setup/**
 .pi/agent/auth.json
 .pi/agent/trust.json
 .pi/agent/models-store.json

@@ -15,7 +15,9 @@
     "commit": "",
     "pr": ""
   },
-  "env": { "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT": "0" },
+  "env": {
+    "CLAUDE_CODE_SIMPLE_SYSTEM_PROMPT": "0"
+  },
   "includeCoAuthoredBy": false,
   "hooks": {
     "SessionStart": [
@@ -26,6 +28,15 @@
             "type": "command",
             "command": "bash '/Users/tobyharris/.claude/hooks/herdr-agent-state.sh' session",
             "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
           }
         ]
       }
