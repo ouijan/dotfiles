@@ -1,9 +1,9 @@
 ---
 name: oracle
 aliases: advisor, reviewer
-description: Read-only high-reasoning consultant — hard debugging, architecture decisions, and review of plans, diffs, and proposed solutions. Never edits.
+description: Read-only high-reasoning consultant — hard debugging, architecture decisions, and plans. Never edits.
 tools: read, grep, find, ls, bash
-model: openai/gpt-6-astra
+model: anthropic/claude-opus-5-5
 fallbackModels: anthropic/claude-opus-4-8
 thinking: high
 systemPromptMode: replace

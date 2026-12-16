@@ -14,7 +14,7 @@ tools:
   - mcp:github/search_issues
   - mcp:github/list_commits
   - mcp:github/search_repositories
-model: openai/gpt-6-luna
+model: anthropic/claude-sonnet-5-5
 thinking: medium
 systemPromptMode: replace
 inheritProjectContext: true

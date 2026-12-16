@@ -1,7 +1,7 @@
 ---
-description: Read-only high-reasoning consultant for architecture, difficult debugging, plans, and code review.
+description: Read-only high-reasoning consultant for architecture, difficult debugging, and plans.
 mode: subagent
-model: openai/gpt-6-astra
+model: anthropic/claude-opus-5-5
 permission:
   edit: deny
   task: deny

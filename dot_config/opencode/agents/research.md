@@ -1,7 +1,7 @@
 ---
 description: Evidence-backed external research. Use it for official documentation, current ecosystem details, and source-backed technical answers.
 mode: subagent
-model: openai/gpt-6-luna
+model: anthropic/claude-sonnet-5-5
 permission:
   edit: deny
   bash: deny

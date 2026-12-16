@@ -1,7 +1,7 @@
 ---
 Read-only exploration of an unfamiliar codebase or a narrowly scoped external source. Use it to locate relevant files, symbols, patterns, or facts before implementation.
 mode: subagent
-model: openai/gpt-6-luna
+model: anthropic/claude-sonnet-5-5
 permission:
   edit: deny
   task: deny
