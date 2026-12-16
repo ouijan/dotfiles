@@ -6,6 +6,13 @@
 export PATH="$HOME/.local/bin:$PATH"
 [[ -d "$HOME/.bun/bin" ]] && export PATH="$HOME/.bun/bin:$PATH"
 
+# mise shims: the global node/pnpm/bun (~/.config/mise/config.toml) for
+# non-interactive shells, where .zshrc's `mise activate` hook never runs.
+# Linux only: the Mac has no global mise config and uses nvm.
+mise_shims="$HOME/.local/share/mise/shims"
+[[ "$OSTYPE" == linux* && -d "$mise_shims" ]] && export PATH="$mise_shims:$PATH"
+unset mise_shims
+
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 bob_env="$HOME/.local/share/bob/env/env.sh"

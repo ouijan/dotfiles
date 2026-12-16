@@ -1,7 +1,10 @@
 # sudo cachyos-rate-mirrors
-sudo pacman -Syu \
+# --needed skips what's already installed, --noconfirm so it runs unattended.
+sudo pacman -Syu --needed --noconfirm \
     zsh \
     git \
+    git-lfs \
+    github-cli \
     curl \
     wget \
     chezmoi \
@@ -17,7 +20,10 @@ sudo pacman -Syu \
     docker-compose \
     gpg \
     pass \
-    nfs-utils
+    nfs-utils \
+    postgresql-libs \
+    kubectl \
+    fluxcd
 
 systemctl --user enable --now ssh-agent.service
 

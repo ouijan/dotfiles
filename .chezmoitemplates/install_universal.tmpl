@@ -33,10 +33,16 @@ fi
 
 
 # ------------------------------------------------------
-# Node setup
+# Runtimes (mise)
 # ------------------------------------------------------
-# TODO: Install node etc
-# corepack enable pnpm
+if ! command -v mise >/dev/null 2>&1; then
+    curl -fsSL https://mise.run | sh
+    export PATH="$HOME/.local/bin:$PATH"
+fi
+
+# Installs the global fallbacks in ~/.config/mise/config.toml (Linux only) and
+# writes their shims. Run from HOME so no project config is picked up.
+(cd "$HOME" && mise install --yes)
 
 # ------------------------------------------------------
 # Configs setup

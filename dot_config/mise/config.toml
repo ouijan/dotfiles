@@ -1,0 +1,7 @@
+# Global fallbacks so node, pnpm and bun work outside any project. A repo that
+# pins its own versions (mise.toml, .nvmrc, .tool-versions) still wins.
+# Linux only (see .chezmoiignore): the Mac manages node with nvm.
+[tools]
+node = "22"
+pnpm = "10"
+bun = "1"

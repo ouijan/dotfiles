@@ -1,14 +1,18 @@
-{{- if eq .chezmoi.os "darwin" -}}
-{{-   template "install_darwin.tmpl" . -}}
-{{- else if eq .chezmoi.os "linux" -}}
-{{-   if eq .chezmoi.osRelease.id "arch" -}}
-{{-     template "install_arch.tmpl" . -}}
-{{-   else if or (eq .chezmoi.osRelease.id "debian") (eq .chezmoi.osRelease.id "ubuntu") -}}
-{{-     template "install_debian.tmpl" . -}}
-{{-   else -}}
-echo "Unsupported Linux distro: {{ .chezmoi.osRelease.id }}" >&2
+#!/bin/sh
+{{- $osRelease := .chezmoi.osRelease | default dict }}
+{{- $distro := get $osRelease "id" }}
+{{- $distroFamily := splitList " " (get $osRelease "idLike") }}
+{{- if eq .chezmoi.os "darwin" }}
+{{   template "install_darwin.tmpl" . }}
+{{- else if eq .chezmoi.os "linux" }}
+{{-   if or (eq $distro "arch") (has "arch" $distroFamily) }}
+{{   template "install_arch.tmpl" . }}
+{{-   else if or (eq $distro "debian") (eq $distro "ubuntu") (has "debian" $distroFamily) }}
+{{   template "install_debian.tmpl" . }}
+{{-   else }}
+echo "Unsupported Linux distro: {{ $distro }}" >&2
 exit 1
-{{-   end -}}
-{{- end -}}
+{{-   end }}
+{{- end }}
 
-{{-   template "install_universal.tmpl" . -}}
+{{ template "install_universal.tmpl" . }}

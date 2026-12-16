@@ -19,7 +19,19 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
    ~/.local/bin/ouijan-install
    ```
 
-   Supports macOS (brew), Arch (pacman), and Debian/Ubuntu (apt).
+   Supports macOS (brew), Arch and derivatives like CachyOS (pacman), and
+   Debian/Ubuntu (apt). Safe to re-run; it also installs mise and the global
+   node/pnpm/bun from `~/.config/mise/config.toml` (Linux only).
+
+   Then authenticate GitHub and register the SSH key for commit signing
+   (`.gitconfig` signs with `~/.ssh/id_ed25519.pub` when it exists):
+
+   ```bash
+   gh auth login
+   gh auth refresh -s admin:ssh_signing_key
+   gh ssh-key add ~/.ssh/id_ed25519.pub --type signing --title "$(hostname)"
+   chezmoi apply   # picks up gh as the HTTPS credential helper
+   ```
 
 3. Switch shell and finish:
 

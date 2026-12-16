@@ -1,0 +1,9 @@
+#!/bin/sh
+# `t3` for shells (e.g. `t3 auth pairing create`). Runs the same build as
+# t3code.service, which T3 repoints at each update.
+t3="${T3CODE_HOME:-$HOME/.t3}/runtime/current/t3"
+if [ ! -x "$t3" ]; then
+    echo "t3: no T3 Code runtime at $t3" >&2
+    exit 1
+fi
+exec "$t3" "$@"

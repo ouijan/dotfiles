@@ -63,3 +63,10 @@ docs
 .local/bin/ouijan-cli
 {{- end }}
 
+{{- if eq .chezmoi.os "darwin" }}
+# Linux only. The Mac manages node with nvm, and runs T3 Code as the desktop
+# app rather than from ~/.t3/runtime.
+.config/mise
+.local/bin/t3
+{{- end }}
+

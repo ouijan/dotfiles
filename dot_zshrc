@@ -225,6 +225,13 @@ if command -v zoxide >/dev/null 2>&1; then
 	eval "$(zoxide init zsh)"
 fi
 
+# Load the SSH key from Keychain after a reboot, so git commit signing works
+# before the first `ssh` connection. Only when the agent has no keys yet.
+# Keychain gets the passphrase once: ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+if [[ "$OSTYPE" == darwin* ]] && ! ssh-add -l >/dev/null 2>&1; then
+	ssh-add --apple-load-keychain -q 2>/dev/null
+fi
+
 # pnpm
 if [[ "$OSTYPE" == darwin* ]]; then
 	export PNPM_HOME="$HOME/Library/pnpm"
