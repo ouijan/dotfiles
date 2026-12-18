@@ -45,6 +45,57 @@ fi
 (cd "$HOME" && mise install --yes)
 
 # ------------------------------------------------------
+# Google Cloud CLI
+# ------------------------------------------------------
+# Installed from Google's tarball into ~/.google-cloud-sdk on every OS (it's
+# AUR-only on Arch). ~/.zshrc sources path.zsh.inc and completion.zsh.inc from there.
+gcloud_platform() {
+    os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+    case "$(uname -m)" in
+        x86_64|amd64) echo "${os}-x86_64" ;;
+        arm64|aarch64) echo "${os}-arm" ;;
+        *) echo "unsupported" ;;
+    esac
+}
+
+install_gcloud() {
+    gcloud_dir="$HOME/.google-cloud-sdk"
+    if [ -x "$gcloud_dir/bin/gcloud" ]; then
+        echo "gcloud already installed."
+        return
+    fi
+
+    platform="$(gcloud_platform)"
+    if [ "$platform" = "unsupported" ]; then
+        echo "Skipping gcloud: unsupported architecture $(uname -m)" >&2
+        return
+    fi
+
+    echo "Installing Google Cloud CLI ($platform)"
+    gcloud_tmp="$(mktemp -d)"
+    curl -fsSL "https://dl.google.com/dl/cloudsdk/channels/rapid/downloads/google-cloud-cli-${platform}.tar.gz" \
+        | tar -xz -C "$gcloud_tmp"
+    rm -rf "$gcloud_dir"
+    mv "$gcloud_tmp/google-cloud-sdk" "$gcloud_dir"
+    rm -rf "$gcloud_tmp"
+    "$gcloud_dir/install.sh" --quiet \
+        --usage-reporting=false \
+        --path-update=false \
+        --command-completion=false
+}
+
+# Extras beyond the default install. The emulators need Java (per-OS template).
+install_gcloud_components() {
+    "$HOME/.google-cloud-sdk/bin/gcloud" components install --quiet \
+        beta \
+        pubsub-emulator \
+        cloud-firestore-emulator
+}
+
+install_gcloud
+install_gcloud_components
+
+# ------------------------------------------------------
 # Configs setup
 # ------------------------------------------------------
 # chezmoi init --source ~/dotfiles --apply

@@ -21,7 +21,8 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/).
 
    Supports macOS (brew), Arch and derivatives like CachyOS (pacman), and
    Debian/Ubuntu (apt). Safe to re-run; it also installs mise and the global
-   node/pnpm/bun from `~/.config/mise/config.toml` (Linux only).
+   node/pnpm/bun from `~/.config/mise/config.toml` (Linux only), and the Google
+   Cloud CLI into `~/.google-cloud-sdk` (then run `gcloud auth login`).
 
    Then authenticate GitHub and register the SSH key for commit signing
    (`.gitconfig` signs with `~/.ssh/id_ed25519.pub` when it exists):
